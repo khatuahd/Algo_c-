@@ -1,24 +1,21 @@
-# Algo_c- : Corrigé du TD 1 d'algorithmique
+# Algo_c- : De l'algorithme au C++ (Semestre 1)
 
-Corrigé interactif du **TD 1 d'algorithmique** (Semestre 1). 
+Cours interactif en deux parties : le **TD 1** d'algorithmique et le **TP 1** de C++.
 
 **Voir le site :** [khatuahd.github.io/Algo_c-](https://khatuahd.github.io/Algo_c-/)
 
 ## Contenu
 
-| Section | Description |
-|---------|-------------|
-| [Notions](https://khatuahd.github.io/Algo_c-/#notions) | Rappel des notions de base du cours |
-| [Ex 1](https://khatuahd.github.io/Algo_c-/#ex1) | Exercice 1 |
-| [Ex 2](https://khatuahd.github.io/Algo_c-/#ex2) | Exercice 2 |
-| [Ex 3](https://khatuahd.github.io/Algo_c-/#ex3) | Exercice 3 |
-| [Ex 4](https://khatuahd.github.io/Algo_c-/#ex4) | Exercice 4 |
-| [Ex 5](https://khatuahd.github.io/Algo_c-/#ex5) | Exercice 5 |
-| [Ex 6](https://khatuahd.github.io/Algo_c-/#ex6) | Exercice 6 |
-| [Ex 7](https://khatuahd.github.io/Algo_c-/#ex7) | Exercice 7 |
+| Page | Partie | Description |
+|------|--------|-------------|
+| `index.html` | Menu | Page d'accueil : accès à toutes les parties |
+| `td1.html` | TD 1 · Algorithmique | Notions du cours et correction animée des exercices 1 à 7, onglets **Algorithme \| C++** |
+| `tp1.html` | TP 1 · C++ | Notions C++, du pseudocode au C++, questions théoriques sur le compilateur, utilisation de `g++`, correction des exercices |
+
+Les anciens liens (`…/#ex3`, `…/#notions`) redirigent vers `td1.html`.
 
 ## Utilisation
 
-1. Ouvrez le [site](https://khatuahd.github.io/Algo_c-/).
-2. Choisissez une section dans le menu (Notions, Ex 1 à Ex 7).
-3. Appuyez sur le bouton **▶** pour voir l'algorithme s'exécuter pas à pas.
+1. Ouvrez le [site](https://khatuahd.github.io/Algo_c-/) et choisissez une partie dans le menu.
+2. La barre du haut permet de revenir au menu ou de passer du TD 1 au TP 1.
+3. Dans une correction, appuyez sur **▶** pour voir l'algorithme (ou le C++) s'exécuter pas à pas.

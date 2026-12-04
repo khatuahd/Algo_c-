@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP 1 · C++</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+</head>
+<body class="p-tp1">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="appbar">
+  <div class="appbar-in">
+    <a class="brand" href="index.html" aria-label="Algorithmique et C++ : accueil"><span class="long">Algorithmique et C++</span><span class="short">Algo · C++</span></a>
+    <nav aria-label="Parties du cours">
+      <a class="one" href="td1.html#notions">Partie 1</a>
+      <a class="two" href="tp1.html#notions/n1" aria-current="page">Partie 2</a>
+    </nav>
+    <button type="button" id="theme" aria-label="Changer de thème">🌙</button>
+  </div>
+</header>
+<div class="shell with-toc">
+<details class="toc" id="toc" open>
+  <summary>Sommaire <span></span></summary>
+  <nav aria-label="Sommaire"></nav>
+</details>
+<main class="wrap" id="contenu" tabindex="-1">
+<nav class="crumbs" id="crumbs" aria-label="Fil d'Ariane"></nav>
+<div class="steps-bar" id="steps" hidden></div>
+
+<header class="top">
+  <p class="kick">TP 1 · Compilation · Variables · Conditions · Boucles</p>
+  <h1>Initiation à la programmation en C++</h1>
+  <p>On découvre le langage, on écrit et on exécute un premier programme depuis la ligne de commande, puis on corrige les exercices : d'abord l'algorithme, ensuite le C++.</p>
+</header>
+
+<nav class="tabs" aria-label="Menu">
+  <a href="#notions" data-v="notions"><i>1</i>Notions</a>
+  <a href="#premier" data-v="premier"><i>2</i>Exécuter votre premier programme</a>
+  <a href="#corrections" data-v="corrections"><i>3</i>Correction des exercices</a>
+</nav>
+
+<!-- ===================================================== NOTIONS -->
+<section class="view" id="v-notions">
+  <div class="rail" data-rail="notions">
+    <button class="on" data-p="n1"><i>1</i>C'est quoi C++ ?</button>
+    <button data-p="n2"><i>2</i>Compilé ou interprété ?</button>
+    <button data-p="n3"><i>3</i>La compilation</button>
+    <button data-p="n4"><i>4</i>La syntaxe</button>
+    <button data-p="n5"><i>5</i>Du pseudocode au C++</button>
+  </div>
+
+  <!-- n1 -->
+  <div class="pane on" data-pane="n1">
+    <div class="grid2">
+      <div class="card">
+        <p class="kick">Le langage</p>
+        <h3>C++, c'est quoi ?</h3>
+        <p>C++ est un <b>langage de programmation</b> : une façon d'écrire des instructions qu'un ordinateur pourra exécuter. Il a été créé par <b>Bjarne Stroustrup</b> à partir de 1979, comme une extension du langage <b>C</b> (d'où le nom : en C, <code>++</code> veut dire « ajouter 1 »).</p>
+        <p>C'est un langage :</p>
+        <ul>
+          <li><b>compilé</b> : le code est traduit une fois pour toutes en langage machine avant d'être exécuté ;</li>
+          <li><b>typé</b> : chaque variable a un type fixé (<code>int</code>, <code>double</code>, <code>bool</code>…), exactement comme en algorithmique ;</li>
+          <li><b>rapide</b> : le programme obtenu tourne directement sur le processeur ;</li>
+          <li><b>multi-paradigme</b> : on peut écrire du code procédural (comme dans ce TP), orienté objet ou générique.</li>
+        </ul>
+        <div class="link"><span class="arr">→</span><span>Tout ce que vous avez appris en algorithmique (variables, <b>si</b>, <b>tant que</b>, <b>pour</b>) existe en C++. On change seulement la façon de l'écrire.</span></div>
+      </div>
+      <div class="card">
+        <p class="kick">Où le trouve-t-on ?</p>
+        <h3>À quoi sert C++ ?</h3>
+        <div class="scroll"><table class="tbl">
+          <tr><th>Domaine</th><th>Exemples</th></tr>
+          <tr><td>Jeux vidéo</td><td>moteurs de jeux (Unreal Engine)</td></tr>
+          <tr><td>Systèmes</td><td>parties de Windows, macOS, Linux</td></tr>
+          <tr><td>Navigateurs</td><td>Chrome, Firefox</td></tr>
+          <tr><td>Embarqué</td><td>voitures, robots, Arduino</td></tr>
+          <tr><td>Calcul</td><td>finance, simulation, IA (bibliothèques rapides)</td></tr>
+        </table></div>
+        <div class="sec-title">Repères</div>
+        <div class="scroll"><table class="tbl">
+          <tr><td class="m">1972</td><td>langage C (Dennis Ritchie)</td></tr>
+          <tr><td class="m">1979</td><td>« C with Classes » (Stroustrup)</td></tr>
+          <tr><td class="m">1985</td><td>le nom C++ et la première version publique</td></tr>
+          <tr><td class="m">1998 → 2023</td><td>normes C++98, C++11, C++17, C++20, C++23</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- n2 -->
+  <div class="pane" data-pane="n2">
+    <div class="grid2">
+      <div class="card">
+        <p class="kick">Deux façons d'exécuter un programme</p>
+        <h3>Compilé ou interprété ?</h3>
+        <p>Le processeur ne comprend que le <b>langage machine</b> (des 0 et des 1). Il faut donc traduire notre code. Il y a deux grandes façons de le faire :</p>
+        <div class="lanes">
+          <div class="lane comp">
+            <h4><span class="badge cpp">C++</span> Compilé <small>on traduit tout, une fois, avant</small></h4>
+            <div class="flow"><span class="b b1">main.cpp</span><span class="a">→</span><span class="b b2">compilateur g++</span><span class="a">→</span><span class="b b3">main.exe</span><span class="a">→</span><span class="b b3">exécution</span></div>
+          </div>
+          <div class="lane interp">
+            <h4><span class="badge py">Python</span> Interprété <small>on traduit ligne par ligne, pendant</small></h4>
+            <div class="flow"><span class="b b1">main.py</span><span class="a">→</span><span class="b b2">interpréteur (lit et exécute)</span></div>
+          </div>
+        </div>
+        <div class="link"><span class="arr">→</span><span>Comme un livre : le <b>compilateur</b> est un traducteur qui traduit tout le livre avant qu'on le lise ; l'<b>interpréteur</b> est un interprète qui traduit phrase par phrase pendant qu'on écoute.</span></div>
+      </div>
+      <div class="card">
+        <h3>Comparaison</h3>
+        <div class="scroll"><table class="tbl">
+          <tr><th></th><th>Compilé (C, C++)</th><th>Interprété (Python, JS)</th></tr>
+          <tr><td><b>Traduction</b></td><td>une seule fois, avant l'exécution</td><td>à chaque exécution, au fur et à mesure</td></tr>
+          <tr><td><b>Résultat</b></td><td>un fichier exécutable (<code>.exe</code>)</td><td>pas d'exécutable, il faut l'interpréteur</td></tr>
+          <tr><td><b>Vitesse</b></td><td>très rapide</td><td>plus lent</td></tr>
+          <tr><td><b>Erreurs de syntaxe</b></td><td>détectées <b>avant</b> l'exécution : rien ne se lance</td><td>détectées quand la ligne est atteinte</td></tr>
+          <tr><td><b>Après une modification</b></td><td>il faut <b>recompiler</b></td><td>on relance directement</td></tr>
+        </table></div>
+        <div class="warn"><b>À retenir :</b> en C++, modifier <code>main.cpp</code> ne change pas <code>main.exe</code>. Tant qu'on ne recompile pas, on exécute l'ancienne version.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- n3 -->
+  <div class="pane" data-pane="n3">
+    <div class="card">
+      <p class="kick">Ce qui se passe quand on tape g++ main.cpp -o main.exe</p>
+      <h3>Les étapes de la compilation</h3>
+      <p class="muted">Cliquez sur chaque étape (ou sur « Étape suivante »).</p>
+      <div class="pipe" id="pipe"></div>
+      <div class="pipeinfo" id="pipeinfo"></div>
+      <div class="row" style="margin-top:10px"><button class="btn ghost small" id="pipePrev">← Précédente</button><button class="btn small" id="pipeNext">Étape suivante →</button></div>
+      <div class="link"><span class="arr">→</span><span>Pour nous, une seule commande fait tout : <code>g++</code> enchaîne ces 4 étapes et produit directement le <b>programme exécutable</b>. Si une erreur de syntaxe est trouvée, il s'arrête et <b>aucun</b> exécutable n'est créé.</span></div>
+    </div>
+  </div>
+
+  <!-- n4 -->
+  <div class="pane" data-pane="n4">
+    <div class="grid2">
+      <div class="card">
+        <p class="kick">Survolez chaque ligne</p>
+        <h3>Structure d'un programme C++</h3>
+        <div class="anno">
+          <div class="ar"><code><span class="hd">#include</span> &lt;iostream&gt;</code><span>On importe la bibliothèque d'entrées/sorties (<code>cin</code>, <code>cout</code>).</span></div>
+          <div class="ar"><code><span class="k">using namespace</span> std;</code><span>Évite d'écrire <code>std::cout</code> : on peut écrire <code>cout</code> directement.</span></div>
+          <div class="ar"><code> </code><span>Ligne vide : ignorée, elle aère le code.</span></div>
+          <div class="ar"><code><span class="ty">int</span> main() {</code><span>Le point de départ : l'exécution commence toujours dans <code>main</code>. C'est le <b>début</b> de l'algorithme.</span></div>
+          <div class="ar"><code>    <span class="ty">int</span> age;</code><span>Déclaration d'une variable : <b>type</b> puis <b>nom</b>.</span></div>
+          <div class="ar"><code>    cout &lt;&lt; <span class="s">"Age : "</span>;</code><span><code>écrire</code> : on envoie du texte vers l'écran.</span></div>
+          <div class="ar"><code>    cin &gt;&gt; age;</code><span><code>lire</code> : on range ce que tape l'utilisateur dans <code>age</code>.</span></div>
+          <div class="ar"><code>    <span class="k">return</span> <span class="n">0</span>;</code><span>Le programme se termine sans erreur.</span></div>
+          <div class="ar"><code>}</code><span>Fin du bloc <code>main</code> : c'est le <b>fin</b> de l'algorithme.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Les règles de syntaxe</h3>
+        <ul>
+          <li>Chaque instruction se termine par un <b>point-virgule</b> <code>;</code></li>
+          <li>Un <b>bloc</b> d'instructions est entre accolades <code>{ … }</code> (remplace <i>alors … fin si</i>, <i>faire … fin tant que</i>).</li>
+          <li>Les conditions sont entre <b>parenthèses</b> : <code>if (x &gt; 0)</code></li>
+          <li>C++ est <b>sensible à la casse</b> : <code>Age</code> et <code>age</code> sont deux variables différentes.</li>
+          <li>Le texte est entre <b>guillemets doubles</b> <code>"Bonjour"</code>, un caractère entre apostrophes <code>'A'</code>.</li>
+          <li>Commentaires : <code>// sur une ligne</code> ou <code>/* sur plusieurs lignes */</code></li>
+          <li><code>endl</code> passe à la ligne suivante à l'écran.</li>
+        </ul>
+        <div class="sec-title">Les types</div>
+        <div class="scroll"><table class="tbl">
+          <tr><th>Algorithme</th><th>C++</th><th>Exemple</th></tr>
+          <tr><td>Entier</td><td class="m">int</td><td class="m">int n = 5;</td></tr>
+          <tr><td>Réel</td><td class="m">double</td><td class="m">double prix = 55.5;</td></tr>
+          <tr><td>Caractère</td><td class="m">char</td><td class="m">char c = 'A';</td></tr>
+          <tr><td>Chaîne</td><td class="m">string</td><td class="m">string nom = "Ali";</td></tr>
+          <tr><td>Booléen</td><td class="m">bool</td><td class="m">bool ok = true;</td></tr>
+        </table></div>
+        <div class="warn"><b>Piège :</b> entre deux <code>int</code>, <code>/</code> est une division entière : <code>7 / 2</code> donne <code>3</code>. Pour obtenir <code>3.5</code>, il faut un réel : <code>7.0 / 2</code>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- n5 -->
+  <div class="pane" data-pane="n5">
+    <div class="card">
+      <p class="kick">Le dictionnaire du TP</p>
+      <h3>Du pseudocode au C++</h3>
+      <div class="scroll"><table class="tbl">
+        <tr><th>Pseudocode</th><th>C++</th><th>Remarque</th></tr>
+        <tr><td class="m">x ← 5</td><td class="m">x = 5;</td><td>affectation</td></tr>
+        <tr><td class="m">lire(x)</td><td class="m">cin &gt;&gt; x;</td><td>les flèches vont vers la variable</td></tr>
+        <tr><td class="m">écrire("x = ", x)</td><td class="m">cout &lt;&lt; "x = " &lt;&lt; x;</td><td>les flèches vont vers l'écran</td></tr>
+        <tr><td class="sym">=&ensp;≠&ensp;⩽&ensp;⩾</td><td class="m">==  !=  &lt;=  &gt;=</td><td><code>=</code> seul est l'affectation !</td></tr>
+        <tr><td class="m">et  ou  non</td><td class="m">&amp;&amp;  ||  !</td><td>opérateurs logiques</td></tr>
+        <tr><td class="m">a div b / a mod b</td><td class="m">a / b  /  a % b</td><td>entre entiers</td></tr>
+        <tr><td class="m">Vrai / Faux</td><td class="m">true / false</td><td></td></tr>
+        <tr><td class="m">si c alors … sinon … fin si</td><td class="m">if (c) { … } else { … }</td><td></td></tr>
+        <tr><td class="m">sinon si</td><td class="m">else if</td><td></td></tr>
+        <tr><td class="m">tant que c faire … fin tant que</td><td class="m">while (c) { … }</td><td>test avant le bloc</td></tr>
+        <tr><td class="m">pour i de 1 à n faire … fin pour</td><td class="m">for (int i = 1; i &lt;= n; i++) { … }</td><td>nombre de tours connu</td></tr>
+        <tr><td class="m">répéter … jusqu'à c</td><td class="m">do { … } while (!c);</td><td>attention : la condition s'inverse</td></tr>
+        <tr><td class="m">Constante MAX = 3</td><td class="m">const int MAX = 3;</td><td>valeur non modifiable</td></tr>
+      </table></div>
+      <div class="sec-title">Le même programme, deux écritures</div>
+      <div class="grid2" id="n5code"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== PREMIER PROGRAMME -->
+<section class="view" id="v-premier">
+  <div class="rail" data-rail="premier">
+    <button class="on" data-p="p1"><i>1</i>Installer g++</button>
+    <button data-p="p2"><i>2</i>Écrire, compiler, exécuter</button>
+    <button data-p="p3"><i>3</i>Manipulations</button>
+    <button data-p="p4"><i>4</i>Exercice : jeu de devinette</button>
+  </div>
+
+  <!-- p1 -->
+  <div class="pane on" data-pane="p1">
+    <div class="grid2">
+      <div class="card">
+        <p class="kick">Partie B · sans IDE</p>
+        <h3>Installer le compilateur</h3>
+        <p class="muted">Dans ce TP, tout se fait avec <code>g++</code> et la ligne de commande. Pas de Dev-C++, Code::Blocks ni Visual Studio.</p>
+        <div class="ostabs" data-os><button class="on" data-o="win">Windows (MSYS2)</button><button data-o="lin">Linux</button></div>
+        <div style="margin-top:14px">
+          <ol class="steps" data-osp="win">
+            <li><div><h4>Télécharger MSYS2</h4><p>Ouvrir <a href="https://www.msys2.org/" target="_blank" rel="noopener">msys2.org</a>, télécharger l'installeur, l'exécuter et garder le dossier proposé par défaut (<code>C:\msys64</code>).</p></div></li>
+            <li><div><h4>Ouvrir le terminal MSYS2 UCRT64</h4><p>Menu Démarrer → rechercher <b>MSYS2 UCRT64</b>.</p><div class="warn"><b>Attention :</b> ouvrir <b>UCRT64</b>, et non le terminal MSYS classique.</div></div></li>
+            <li><div><h4>Installer g++</h4><div class="screen"><pre class="scr"><span class="pr">$</span> <span class="w">pacman -S mingw-w64-ucrt-x86_64-gcc</span>
+<span class="dim">:: Procéder à l'installation ? [O/n]</span> <span class="u">O</span></pre></div></div></li>
+            <li><div><h4>Vérifier l'installation</h4><div class="screen"><pre class="scr"><span class="pr">$</span> <span class="w">g++ --version</span>
+<span class="dim">g++.exe (Rev2, Built by MSYS2 project) 14.2.0</span></pre></div><p class="muted">Si une version s'affiche, le compilateur est prêt.</p></div></li>
+            <li><div><h4>Préparer un dossier de travail</h4><p>Créer <code>TP_CPP</code> dans Documents, puis y aller depuis le terminal :</p><div class="screen"><pre class="scr"><span class="pr">$</span> <span class="w">cd /c/Users/VOTRE_NOM/Documents/TP_CPP</span></pre></div><p class="muted">Remplacer <code>VOTRE_NOM</code> par le nom de votre compte Windows.</p></div></li>
+          </ol>
+          <ol class="steps" data-osp="lin" hidden>
+            <li><div><h4>Installer g++</h4><div class="screen"><pre class="scr"><span class="pr">$</span> <span class="w">sudo apt update</span>
+<span class="pr">$</span> <span class="w">sudo apt install g++</span></pre></div></div></li>
+            <li><div><h4>Vérifier</h4><div class="screen"><pre class="scr"><span class="pr">$</span> <span class="w">g++ --version</span></pre></div></div></li>
+          </ol>
+        </div>
+      </div>
+      <div class="card">
+        <p class="kick">Facultatif</p>
+        <h3>Utiliser g++ depuis l'invite de commande (cmd / PowerShell)</h3>
+        <p>Le terminal MSYS2 suffit pour tout le TP. Pour utiliser <code>g++</code> aussi dans l'<b>invite de commandes</b> Windows, on ajoute son dossier au <code>PATH</code> :</p>
+        <ol>
+          <li>Menu Démarrer → « Modifier les variables d'environnement système ».</li>
+          <li><b>Variables d'environnement…</b> → dans <i>Variables utilisateur</i>, sélectionner <code>Path</code> → <b>Modifier</b>.</li>
+          <li><b>Nouveau</b> → coller <code>C:\msys64\ucrt64\bin</code> → OK.</li>
+          <li>Fermer puis rouvrir l'invite de commandes, et tester <code>g++ --version</code>.</li>
+        </ol>
+        <div class="sec-title">Les commandes selon le terminal</div>
+        <div class="scroll"><table class="tbl">
+          <tr><th></th><th>MSYS2 UCRT64</th><th>cmd</th><th>PowerShell</th></tr>
+          <tr><td>Aller dans le dossier</td><td class="m">cd /c/Users/…/TP_CPP</td><td class="m">cd C:\Users\…\TP_CPP</td><td class="m">cd C:\Users\…\TP_CPP</td></tr>
+          <tr><td>Lister les fichiers</td><td class="m">ls</td><td class="m">dir</td><td class="m">ls</td></tr>
+          <tr><td>Compiler</td><td class="m" colspan="3" style="text-align:center">g++ main.cpp -o main.exe</td></tr>
+          <tr><td>Exécuter</td><td class="m">./main.exe</td><td class="m">main.exe</td><td class="m">.\main.exe</td></tr>
+        </table></div>
+        <div class="tip"><b>Accents :</b> le terminal MSYS2 affiche bien les accents. Dans <code>cmd</code>, s'ils sortent mal, tapez <code>chcp 65001</code> avant d'exécuter le programme.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- p2 -->
+  <div class="pane" data-pane="p2">
+    <div class="grid2">
+      <div class="card">
+        <p class="kick">Partie C</p>
+        <h3>1. Écrire le programme</h3>
+        <p>Ouvrir un éditeur de texte simple (Notepad), écrire le code puis l'enregistrer sous <code>main.cpp</code> dans <code>TP_CPP</code>.</p>
+        <div data-cb="Hello=hello.cpp"></div>
+        <div class="warn"><b>Notepad :</b> dans « Type », choisir <i>Tous les fichiers</i>, sinon le fichier devient <code>main.cpp.txt</code>.</div>
+      </div>
+      <div class="card">
+        <h3>2. Compiler puis 3. exécuter</h3>
+        <p>Rejouez la séance dans le terminal :</p>
+        <div class="screen">
+          <div class="mlabel"><span class="dots"><b></b><b></b><b></b></span>MSYS2 UCRT64 · ~/TP_CPP</div>
+          <pre class="scr" id="demoScr"></pre>
+        </div>
+        <div class="row" style="margin-top:10px"><button class="btn small" id="demoNext">Commande suivante ▶</button><button class="btn ghost small" id="demoReset">Recommencer</button></div>
+        <div class="sec-title">Ce qu'il faut comprendre</div>
+        <div class="scroll"><table class="tbl">
+          <tr><td class="m">g++</td><td>le compilateur</td></tr>
+          <tr><td class="m">main.cpp</td><td>le fichier <b>source</b> (texte lisible)</td></tr>
+          <tr><td class="m">-o main.exe</td><td>le nom du fichier <b>exécutable</b> à créer (<i>o</i> = output)</td></tr>
+          <tr><td class="m">./main.exe</td><td>lance le programme (<code>./</code> = « dans le dossier courant »)</td></tr>
+        </table></div>
+        <div class="tip"><b>Astuce :</b> <code>g++ main.cpp -o main.exe &amp;&amp; ./main.exe</code> compile puis exécute, seulement si la compilation a réussi.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- p3 -->
+  <div class="pane" data-pane="p3">
+    <div class="grid2">
+      <div class="card">
+        <p class="kick">Manipulations demandées</p>
+        <h3>Provoquer une erreur, la lire, la corriger</h3>
+        <ol>
+          <li>Modifier le message affiché, recompiler, exécuter.</li>
+          <li>Supprimer le <code>;</code> après l'instruction <code>cout</code>.</li>
+          <li>Compiler et lire le message d'erreur.</li>
+          <li>Corriger et recompiler.</li>
+          <li>Modifier le programme, exécuter l'<b>ancien</b> <code>main.exe</code> sans recompiler.</li>
+          <li>Comparer avant et après la nouvelle compilation.</li>
+        </ol>
+        <div data-cb="Sans point-virgule=hello_err.cpp"></div>
+      </div>
+      <div class="card">
+        <h3>Ce que l'on observe</h3>
+        <div class="screen"><pre class="scr"><span class="pr">$</span> <span class="w">g++ main.cpp -o main.exe</span>
+main.cpp: In function 'int main()':
+main.cpp:6:37: <span class="e">error: expected ';' before 'return'</span>
+    6 |     cout &lt;&lt; "Hello, C++!" &lt;&lt; endl
+      |                                     <span class="e">^</span>
+      |                                     <span class="e">;</span></pre></div>
+        <p style="margin-top:10px">Le message donne le <b>fichier</b>, la <b>ligne</b> (6), la <b>colonne</b> (37) et ce qui manque (<code>';'</code>). Aucun <code>main.exe</code> n'est créé (ou l'ancien reste inchangé).</p>
+        <div class="sec-title">Exécuter sans recompiler</div>
+        <div class="screen"><pre class="scr"><span class="dim"># on remplace "Hello, C++!" par "Bonjour !" dans main.cpp, sans recompiler</span>
+<span class="pr">$</span> <span class="w">./main.exe</span>
+Hello, C++!            <span class="dim">← l'ancienne version !</span>
+<span class="pr">$</span> <span class="w">g++ main.cpp -o main.exe</span>
+<span class="pr">$</span> <span class="w">./main.exe</span>
+Bonjour !              <span class="dim">← la nouvelle version</span></pre></div>
+        <div class="link"><span class="arr">→</span><span><code>main.exe</code> est une <b>traduction figée</b> de <code>main.cpp</code> au moment de la compilation. Les réponses détaillées sont dans <a href="#corrections" data-goto="ex1">Correction → Exercice 1</a>.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- p4 : devinette -->
+  <div class="pane" data-pane="p4">
+    <div class="card">
+      <div class="ex-head">
+        <p class="ex-num">Exercice d'application · dernier exercice du TD</p>
+        <h2>Jeu de devinette avec nombre d'essais limité</h2>
+        <p class="muted">Boucle <i>tant que</i>, conditions imbriquées, compteur et constantes : l'exercice du TD, cette fois compilé et exécuté en C++.</p>
+      </div>
+      <p class="enonce">Le nombre secret est <b>42</b>. L'utilisateur dispose de <b>3 essais</b> pour le deviner. Après chaque proposition incorrecte, le programme indique si le nombre secret est plus grand ou plus petit. Le jeu s'arrête lorsque le nombre est trouvé ou lorsque les 3 essais sont épuisés.</p>
+      <ol class="qs">
+        <li>Écrire l'algorithme en pseudocode.</li>
+        <li>Afficher le nombre d'essais utilisés en cas de réussite.</li>
+        <li>Afficher un message de fin et révéler le nombre secret en cas d'échec.</li>
+        <li>Tester une réussite au premier essai, une réussite au septième essai et un échec.</li>
+        <li>Vérifier que le jeu ne demande pas un huitième essai.</li>
+      </ol>
+      <div class="ets3">
+        <div class="z-in"><b>Entrée</b>proposition : Entier (3 fois au plus)</div><div class="ar">→</div>
+        <div class="z-tr"><b>Traitement</b>compter les essais · comparer à 42 · continuer tant que essais &lt; 3 et non trouvé</div><div class="ar">→</div>
+        <div class="z-out"><b>Sortie</b>« plus grand / plus petit » · Bravo + essais · ou Perdu + secret</div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
+      <div class="card">
+        <h3>Correction</h3>
+        <div data-cb="Algorithme=devinette.algo;C++=devinette.cpp"></div>
+        <div class="screen" style="margin-top:10px"><pre class="scr"><span class="pr">$</span> <span class="w">g++ devinette.cpp -o devinette.exe</span>
+<span class="pr">$</span> <span class="w">./devinette.exe</span></pre></div>
+      </div>
+      <div class="stack">
+        <div class="card game">
+          <p class="kick">Testez le programme</p>
+          <h3>./devinette.exe</h3>
+          <div class="gauge" id="gGauge"><span></span><span></span><span></span></div>
+          <div class="vars" id="gVars"></div>
+          <div class="screen"><pre class="scr" id="gScr"></pre></div>
+          <form class="gin" id="gForm" autocomplete="off"><input id="gIn" type="number" inputmode="numeric" placeholder="Votre nombre puis Entrée" aria-label="Proposition"><button class="btn" type="submit">Envoyer</button></form>
+          <div class="row"><button class="btn ghost small" id="gReset">Rejouer</button><span class="muted" style="font-size:14px">Essayez : <code>42</code> · <code>50, 30, 42</code> · <code>10, 90, 50</code></span></div>
+        </div>
+        <div class="card">
+          <h3>Réponses</h3>
+          <div class="qa">
+            <details><summary>1. L'algorithme</summary><div class="ans"><p>Voir l'onglet <b>Algorithme</b>. Le cœur : <code>tant que essais &lt; maxEssais et non trouve faire</code>, qui devient en C++ <code>while (essais &lt; MAX_ESSAIS &amp;&amp; !trouve)</code>.</p></div></details>
+            <details><summary>2. Nombre d'essais en cas de réussite</summary><div class="ans"><p>La variable <code>essais</code> augmente à <b>chaque</b> proposition, juste ou fausse. Si <code>trouve</code> est vrai : « Bravo ! Trouvé en 2 essai(s). »</p></div></details>
+            <details><summary>3. Message de fin en cas d'échec</summary><div class="ans"><p>Sinon : « Perdu ! Le nombre secret était 42. » (on affiche la constante <code>SECRET</code>).</p></div></details>
+            <details><summary>4. Les trois tests</summary><div class="ans">
+              <div class="tests">
+                <div class="ok"><code>42</code><span>Bravo ! Trouvé en 1 essai(s).</span></div>
+                <div class="lim"><code>50, 30, 42</code><span>plus petit, plus grand, Bravo ! Trouvé en 3 essai(s).</span></div>
+                <div class="ko"><code>10, 90, 50</code><span>plus grand, plus petit, plus petit, Perdu ! … 42.</span></div>
+              </div>
+              <p class="muted" style="margin-top:8px">L'énoncé parle d'un « septième essai », mais le joueur n'a que 3 essais : on teste donc une réussite au <b>dernier</b> (3e) essai.</p>
+            </div></details>
+            <details><summary>5. Pas d'essai en trop</summary><div class="ans"><div class="screen"><pre class="scr">après le 3e essai : essais = 3
+test : essais &lt; 3 &amp;&amp; !trouve
+       3 &lt; 3 = false  → la boucle s'arrête</pre></div><p style="margin-top:8px">Aucun 4e essai n'est demandé (l'énoncé dit « huitième » : c'est la même vérification, avec 3 essais).</p></div></details>
+          </div>
+          <div class="warn"><b>Piège :</b> n'augmenter <code>essais</code> que quand on se trompe. Une réussite afficherait alors un essai de moins.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== CORRECTIONS -->
+<section class="view" id="v-corrections">
+  <div class="rail" data-rail="corrections">
+    <button class="on" data-p="ex1"><i>1</i>Compilateur</button>
+    <button data-p="ex2"><i>2</i>Nombres pairs</button>
+    <button data-p="ex3"><i>3</i>Tri de trois nombres</button>
+    <button data-p="ex4"><i>4</i>Voyage</button>
+    <button data-p="ex5"><i>5</i>Factorielles</button>
+    <button data-p="ex6"><i>6</i>Billets et pièces</button>
+    <button data-p="ex7"><i>7</i>Température</button>
+  </div>
+
+  <!-- ex1 -->
+  <div class="pane on" data-pane="ex1">
+    <div class="card">
+      <div class="ex-head">
+        <p class="ex-num">Exercice 1</p>
+        <h2>Du code source au programme exécutable</h2>
+        <p class="muted">Pas de programme à écrire ici : on répond aux questions. Cliquez sur une question pour voir la réponse.</p>
+      </div>
+      <div class="grid2">
+        <div>
+          <div class="sec-title" style="margin-top:0">Partie A · Comprendre le compilateur</div>
+          <div class="qa">
+            <details><summary>1. Qu'est-ce qu'un compilateur ?</summary><div class="ans"><p>Un programme qui <b>traduit</b> le code source écrit dans un langage (ici C++) en <b>langage machine</b> compréhensible par le processeur. Pour nous : <code>g++</code>.</p></div></details>
+            <details><summary>2. Pourquoi un programme C++ doit-il être compilé avant son exécution ?</summary><div class="ans"><p>Parce que le processeur ne comprend pas le C++, seulement des instructions binaires. C++ est un langage <b>compilé</b> : il n'y a pas d'interpréteur qui lit le <code>.cpp</code> pendant l'exécution, il faut donc produire l'exécutable avant.</p></div></details>
+            <details><summary>3. Différence entre un fichier source .cpp et un exécutable ?</summary><div class="ans"><p>Le <code>.cpp</code> est un <b>fichier texte</b> lisible et modifiable par un humain. L'exécutable (<code>.exe</code>) contient du <b>code machine</b> (binaire), illisible pour nous, mais que le système peut lancer directement.</p></div></details>
+            <details><summary>4. Que se passe-t-il lorsqu'on compile ?</summary><div class="ans"><p>Quatre étapes : <b>prétraitement</b> (les <code>#include</code> sont remplacés), <b>compilation</b> (C++ → assembleur, avec vérification de la syntaxe et des types), <b>assemblage</b> (→ fichier objet <code>.o</code>), <b>édition de liens</b> (on ajoute les bibliothèques, comme <code>iostream</code> → <code>.exe</code>). Voir <a href="#notions" data-goto="n3">Notions → La compilation</a>.</p></div></details>
+            <details><summary>5. Et s'il y a une erreur de syntaxe ?</summary><div class="ans"><p>Le compilateur <b>s'arrête</b> et affiche un message d'erreur (fichier, ligne, colonne, explication). <b>Aucun exécutable</b> n'est produit : il faut corriger puis recompiler.</p></div></details>
+          </div>
+        </div>
+        <div>
+          <div class="sec-title" style="margin-top:0">Questions de compréhension</div>
+          <div class="qa">
+            <details><summary>1. Quel outil réalise la compilation ?</summary><div class="ans"><p>Le compilateur <b>g++</b> (de la suite GCC), installé avec MSYS2.</p></div></details>
+            <details><summary>2. Quel fichier est généré après la compilation ?</summary><div class="ans"><p>Le fichier exécutable dont le nom suit <code>-o</code> : <code>main.exe</code>. Sans <code>-o</code>, g++ crée <code>a.exe</code> (Windows) ou <code>a.out</code> (Linux).</p></div></details>
+            <details><summary>3. Le compilateur exécute-t-il directement le programme ?</summary><div class="ans"><p><b>Non.</b> Il ne fait que traduire et créer <code>main.exe</code>. C'est nous qui lançons ensuite le programme avec <code>./main.exe</code>.</p></div></details>
+            <details><summary>4. Pourquoi recompiler après une modification ?</summary><div class="ans"><p>L'exécutable est une traduction <b>figée</b> du source au moment de la compilation. Modifier <code>main.cpp</code> ne change pas <code>main.exe</code> : sans recompiler, on exécute l'ancienne version (manipulations 6 et 7).</p></div></details>
+          </div>
+          <div class="sec-title">Manipulations</div>
+          <div class="tests">
+            <div class="ok"><span>Message modifié + compilation</span><span>le nouveau message s'affiche</span></div>
+            <div class="ko"><span>Point-virgule supprimé</span><span><code>error: expected ';' before 'return'</code>, pas d'exécutable</span></div>
+            <div class="lim"><span>Modification sans recompiler</span><span>l'ancien message s'affiche encore</span></div>
+          </div>
+          <div class="row" style="margin-top:12px"><a class="btn ghost small" href="#premier" data-goto="p3" style="text-decoration:none">Voir les manipulations dans le terminal →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="stepper-nav" id="pager" aria-label="Précédent et suivant"></nav>
+
+  <footer>TP 1 · Initiation à la programmation en C++ · compilez avec <code>g++</code>, exécutez depuis le terminal.</footer>
+</main>
+</div>
+
+<script>
+(function () {
+'use strict';
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/* ------------------------------------------------------------ codes */
+const CODE = {
+'hello.cpp': `#include <iostream>
+using namespace std;
+
+int main()
+{
+    cout << "Hello, C++!" << endl;
+
+    return 0;
+}`,
+'hello_err.cpp': `#include <iostream>
+using namespace std;
+
+int main()
+{
+    cout << "Hello, C++!" << endl      // il manque le ;
+
+    return 0;
+}`,
+'age.algo': `Nom : majorite
+Rôle : Dire si une personne est majeure
+Entrée : age : Entier
+Sortie : -
+Déclaration : -
+début
+   écrire("Votre âge : ")
+   lire(age)
+   si age ≥ 18 alors
+      écrire("Majeur")
+   sinon
+      écrire("Mineur")
+   fin si
+fin`,
+'age.cpp': `#include <iostream>
+using namespace std;
+
+int main() {
+    int age;
+
+    cout << "Votre âge : ";
+    cin >> age;
+    if (age >= 18) {
+        cout << "Majeur" << endl;
+    } else {
+        cout << "Mineur" << endl;
+    }
+    return 0;
+}`,
+'devinette.algo': `Nom : devinette
+Rôle : Faire deviner le nombre 42 en un nombre d'essais limité
+Entrée : proposition : Entier
+Sortie : trouve : Booléen
+         essais : Entier
+Déclaration : secret, maxEssais : Entier
+début
+   secret ← 42
+   maxEssais ← 3
+   essais ← 0
+   trouve ← Faux
+   tant que essais < maxEssais et non trouve faire
+      écrire("Essai ", essais + 1, "/", maxEssais, " - votre nombre : ")
+      lire(proposition)
+      essais ← essais + 1
+      si proposition = secret alors
+         trouve ← Vrai
+      sinon
+         si proposition < secret alors
+            écrire("Le nombre secret est plus grand.")
+         sinon
+            écrire("Le nombre secret est plus petit.")
+         fin si
+      fin si
+   fin tant que
+   si trouve alors
+      écrire("Bravo ! Trouvé en ", essais, " essai(s).")
+   sinon
+      écrire("Perdu ! Le nombre secret était ", secret, ".")
+   fin si
+fin`,
+'devinette.cpp': `#include <iostream>
+using namespace std;
+
+int main() {
+    const int SECRET = 42;
+    const int MAX_ESSAIS = 3;
+    int essais, proposition;
+    bool trouve;
+
+    essais = 0;
+    trouve = false;
+
+    while (essais < MAX_ESSAIS && !trouve) {
+        cout << "Essai " << essais + 1 << "/" << MAX_ESSAIS << " - votre nombre : ";
+        cin >> proposition;
+        essais = essais + 1;
+
+        if (proposition == SECRET) {
+            trouve = true;
+        } else if (proposition < SECRET) {
+            cout << "Le nombre secret est plus grand." << endl;
+        } else {
+            cout << "Le nombre secret est plus petit." << endl;
+        }
+    }
+
+    if (trouve) {
+        cout << "Bravo ! Trouvé en " << essais << " essai(s)." << endl;
+    } else {
+        cout << "Perdu ! Le nombre secret était " << SECRET << "." << endl;
+    }
+    return 0;
+}`,
+/* --- Exercice 2 --- */
+'ex2.algo': `Nom : compterPairs
+Rôle : Compter les nombres pairs parmi cinq entiers
+Entrée : nombre : Entier
+Sortie : nbPairs : Entier
+Déclaration : i : Entier
+début
+   nbPairs ← 0
+   écrire("Entrez 5 nombres entiers : ")
+   pour i de 1 à 5 faire
+      lire(nombre)
+      si nombre mod 2 = 0 alors
+         nbPairs ← nbPairs + 1
+      fin si
+   fin pour
+   écrire(nbPairs, " valeurs paires")
+fin`,
+'ex2.cpp': `#include <iostream>
+using namespace std;
+
+int main() {
+    int nombre;
+    int nbPairs = 0;
+
+    cout << "Entrez 5 nombres entiers : ";
+    for (int i = 1; i <= 5; i++) {
+        cin >> nombre;
+        if (nombre % 2 == 0) {
+            nbPairs = nbPairs + 1;
+        }
+    }
+    cout << nbPairs << " valeurs paires" << endl;
+    return 0;
+}`,
+/* --- Exercice 3 --- */
+'ex3.algo': `Nom : trierTrois
+Rôle : Afficher trois entiers dans l'ordre croissant, puis dans l'ordre initial
+Entrée : a, b, c : Entier
+Sortie : x, y, z : Entier
+Déclaration : tmp : Entier
+début
+   écrire("Entrez trois entiers : ")
+   lire(a, b, c)
+   x ← a                       // on travaille sur des copies
+   y ← b                       // pour garder a, b, c intacts
+   z ← c
+   si x > y alors              // 1) le plus grand de x, y passe en y
+      tmp ← x
+      x ← y
+      y ← tmp
+   fin si
+   si y > z alors              // 2) le plus grand des trois passe en z
+      tmp ← y
+      y ← z
+      z ← tmp
+   fin si
+   si x > y alors              // 3) on remet x et y dans l'ordre
+      tmp ← x
+      x ← y
+      y ← tmp
+   fin si
+   écrire(x)
+   écrire(y)
+   écrire(z)
+   écrire("Ordre initial :")
+   écrire(a)
+   écrire(b)
+   écrire(c)
+fin`,
+'ex3.cpp': `#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b, c;
+    int x, y, z, tmp;
+
+    cout << "Entrez trois entiers : ";
+    cin >> a >> b >> c;
+
+    x = a;      // copies : a, b, c restent dans l'ordre initial
+    y = b;
+    z = c;
+
+    if (x > y) { tmp = x; x = y; y = tmp; }
+    if (y > z) { tmp = y; y = z; z = tmp; }
+    if (x > y) { tmp = x; x = y; y = tmp; }
+
+    cout << x << endl << y << endl << z << endl;
+    cout << endl << "Ordre initial :" << endl;
+    cout << a << endl << b << endl << c << endl;
+    return 0;
+}`,
+/* --- Exercice 4 --- */
+'ex4.algo': `Nom : planifierVoyage
+Rôle : Calculer le carburant et son coût pour un trajet
+Entrée : distance, consommation, prixLitre : Réel
+         passagers : Entier
+Sortie : carburant, coutTotal, coutParPassager : Réel
+Déclaration : -
+début
+   écrire("Distance (km) : ")
+   lire(distance)
+   écrire("Consommation (L/100 km) : ")
+   lire(consommation)
+   écrire("Prix du litre (MRU) : ")
+   lire(prixLitre)
+   écrire("Nombre de passagers : ")
+   lire(passagers)
+   si distance ≤ 0 ou consommation ≤ 0 ou prixLitre ≤ 0 ou passagers ≤ 0 alors
+      écrire("Erreur : toutes les valeurs doivent être strictement positives.")
+   sinon
+      carburant ← distance * consommation / 100
+      coutTotal ← carburant * prixLitre
+      coutParPassager ← coutTotal / passagers
+      écrire("Carburant nécessaire : ", carburant, " litres")
+      écrire("Coût total : ", coutTotal, " MRU")
+      écrire("Coût par passager : ", coutParPassager, " MRU")
+   fin si
+fin`,
+'ex4.cpp': `#include <iostream>
+using namespace std;
+
+int main() {
+    double distance, consommation, prixLitre;
+    int passagers;
+
+    cout << "Distance (km) : ";
+    cin >> distance;
+    cout << "Consommation (L/100 km) : ";
+    cin >> consommation;
+    cout << "Prix du litre (MRU) : ";
+    cin >> prixLitre;
+    cout << "Nombre de passagers : ";
+    cin >> passagers;
+
+    // travail supplémentaire : contrôle des valeurs
+    if (distance <= 0 || consommation <= 0 || prixLitre <= 0 || passagers <= 0) {
+        cout << "Erreur : toutes les valeurs doivent être strictement positives." << endl;
+    } else {
+        double carburant = distance * consommation / 100;
+        double coutTotal = carburant * prixLitre;
+        double coutParPassager = coutTotal / passagers;
+
+        cout << "Carburant nécessaire : " << carburant << " litres" << endl;
+        cout << "Coût total : " << coutTotal << " MRU" << endl;
+        cout << "Coût par passager : " << coutParPassager << " MRU" << endl;
+    }
+    return 0;
+}`,
+/* --- Exercice 5 --- */
+'ex5a.algo': `Nom : factorielle
+Rôle : Calculer N! = 1 × 2 × … × N
+Entrée : n : Entier
+Sortie : fact : Entier
+Déclaration : i : Entier
+début
+   écrire("N = ")
+   lire(n)
+   si n < 0 alors
+      écrire("Erreur : N doit être un entier naturel.")
+   sinon
+      fact ← 1                     // 0! = 1 : la boucle ne tourne pas
+      pour i de 2 à n faire
+         fact ← fact * i
+      fin pour
+      écrire(n, "! = ", fact)
+   fin si
+fin`,
+'ex5a.cpp': `#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    long long fact = 1;     // long long : pour les grandes valeurs
+
+    cout << "N = ";
+    cin >> n;
+
+    if (n < 0) {
+        cout << "Erreur : N doit être un entier naturel." << endl;
+    } else {
+        for (int i = 2; i <= n; i++) {
+            fact = fact * i;
+        }
+        cout << n << "! = " << fact << endl;
+    }
+    return 0;
+}`,
+'ex5b.algo': `Nom : sommeFactorielles
+Rôle : Calculer S = M! + N!
+Entrée : m, n : Entier
+Sortie : factM, factN, somme : Entier
+Déclaration : i : Entier
+début
+   écrire("M = ")
+   lire(m)
+   écrire("N = ")
+   lire(n)
+   factM ← 1
+   pour i de 2 à m faire
+      factM ← factM * i
+   fin pour
+   factN ← 1
+   pour i de 2 à n faire
+      factN ← factN * i
+   fin pour
+   somme ← factM + factN
+   écrire(m, "! = ", factM)
+   écrire(n, "! = ", factN)
+   écrire("Somme = ", somme)
+fin`,
+'ex5b.cpp': `#include <iostream>
+using namespace std;
+
+int main() {
+    int m, n;
+    long long factM = 1, factN = 1;
+
+    cout << "M = ";
+    cin >> m;
+    cout << "N = ";
+    cin >> n;
+
+    for (int i = 2; i <= m; i++) {
+        factM = factM * i;
+    }
+    for (int i = 2; i <= n; i++) {
+        factN = factN * i;
+    }
+
+    cout << m << "! = " << factM << endl;
+    cout << n << "! = " << factN << endl;
+    cout << "Somme = " << factM + factN << endl;
+    return 0;
+}`,
+/* --- Exercice 6 --- */
+'ex6.algo': `Nom : decomposerMontant
+Rôle : Décomposer un montant en un minimum de billets et de pièces
+Entrée : montant : Entier
+Sortie : b100, b50, b20, b10, b5, p2, p1 : Entier
+Déclaration : reste : Entier
+début
+   écrire("Montant : ")
+   lire(montant)
+   reste ← montant
+   b100 ← reste div 100        // combien de fois 100 dans reste
+   reste ← reste mod 100       // ce qu'il reste à payer
+   b50 ← reste div 50
+   reste ← reste mod 50
+   b20 ← reste div 20
+   reste ← reste mod 20
+   b10 ← reste div 10
+   reste ← reste mod 10
+   b5 ← reste div 5
+   reste ← reste mod 5
+   p2 ← reste div 2
+   p1 ← reste mod 2
+   écrire(b100, " billet(s) de 100")
+   écrire(b50, " billet(s) de 50")
+   écrire(b20, " billet(s) de 20")
+   écrire(b10, " billet(s) de 10")
+   écrire(b5, " billet(s) de 5")
+   écrire(p2, " pièce(s) de 2")
+   écrire(p1, " pièce(s) de 1")
+fin`,
+'ex6.cpp': `#include <iostream>
+using namespace std;
+
+int main() {
+    int montant, reste;
+    int b100, b50, b20, b10, b5, p2, p1;
+
+    cout << "Montant : ";
+    cin >> montant;
+
+    reste = montant;
+    b100 = reste / 100;   reste = reste % 100;
+    b50  = reste / 50;    reste = reste % 50;
+    b20  = reste / 20;    reste = reste % 20;
+    b10  = reste / 10;    reste = reste % 10;
+    b5   = reste / 5;     reste = reste % 5;
+    p2   = reste / 2;
+    p1   = reste % 2;
+
+    cout << b100 << " billet(s) de 100" << endl;
+    cout << b50  << " billet(s) de 50" << endl;
+    cout << b20  << " billet(s) de 20" << endl;
+    cout << b10  << " billet(s) de 10" << endl;
+    cout << b5   << " billet(s) de 5" << endl;
+    cout << p2   << " pièce(s) de 2" << endl;
+    cout << p1   << " pièce(s) de 1" << endl;
+    return 0;
+}`,
+'ex6b.cpp': `#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int valeurs[7] = {100, 50, 20, 10, 5, 2, 1};
+    int montant, nb;
+    string nom;
+
+    cout << "Montant : ";
+    cin >> montant;
+
+    for (int i = 0; i < 7; i++) {
+        nb = montant / valeurs[i];
+        montant = montant % valeurs[i];
+
+        if (valeurs[i] >= 5) {
+            nom = "billet";
+        } else {
+            nom = "pièce";
+        }
+        if (nb > 1) {
+            nom = nom + "s";        // pluriel : 5 billets, 1 billet
+        }
+        cout << nb << " " << nom << " de " << valeurs[i] << endl;
+    }
+    return 0;
+}`,
+/* --- Exercice 7 --- */
+'ex7.algo': `Nom : surveillerTemperature
+Rôle : Redemander la température tant qu'elle n'est pas entre 20 et 80 °C
+Entrée : temperature : Réel
+Sortie : -
+Déclaration : -
+début
+   écrire("Température mesurée : ")
+   lire(temperature)
+   tant que temperature < 20 ou temperature > 80 faire
+      si temperature < 20 alors
+         écrire("Attention ! Température trop basse.")
+      sinon
+         écrire("Attention ! Température trop élevée.")
+      fin si
+      écrire("Nouvelle mesure : ")
+      lire(temperature)
+   fin tant que
+   écrire("Température normale.")
+   écrire("La machine peut fonctionner.")
+fin`,
+'ex7.cpp': `#include <iostream>
+using namespace std;
+
+int main() {
+    double temperature;
+
+    cout << "Température mesurée : ";
+    cin >> temperature;
+
+    while (temperature < 20 || temperature > 80) {
+        if (temperature < 20) {
+            cout << "Attention ! Température trop basse." << endl;
+        } else {
+            cout << "Attention ! Température trop élevée." << endl;
+        }
+        cout << endl << "Nouvelle mesure : ";
+        cin >> temperature;
+    }
+
+    cout << endl << "Température normale." << endl;
+    cout << "La machine peut fonctionner." << endl;
+    return 0;
+}`
+};
+
+/* ------------------------------------------------------------ coloration */
+const CPP_K = new Set('if else while for do return const using namespace include break continue switch case default true false new delete'.split(' '));
+const CPP_T = new Set('int double float char bool void long short unsigned string auto'.split(' '));
+const CPP_IO = new Set(['cout', 'cin', 'endl']);
+const ALG_K = new Set("début fin si alors sinon tant que faire pour de à fin répéter jusqu'à lire écrire et ou non div mod".split(' '));
+const ALG_V = new Set(['Vrai', 'Faux']);
+const ALG_T = new Set(['Entier', 'Réel', 'Booléen', 'Caractère', 'Chaîne']);
+const TOK = /(\/\/.*$)|("(?:[^"\\]|\\.)*")|(^#\w+.*$)|(\b\d+(?:\.\d+)?\b)|([A-Za-zÀ-ÿ_][\wÀ-ÿ']*)/gm;
+
+function hl(src, lang) {
+  return src.split('\n').map(line => {
+    let out = '', last = 0, m, hdr = lang === 'algo' && /^ {6,}\S.* : /.test(line);  // suite d'une ligne Entrée/Sortie
+    if (lang === 'algo') {
+      const lm = line.match(/^(Nom|Rôle|Entrée|Sortie|Déclaration)( : )/);
+      if (lm) { out = '<span class="lb">' + lm[1] + '</span>' + lm[2]; last = lm[0].length; hdr = true; }
+    }
+    TOK.lastIndex = last;
+    while ((m = TOK.exec(line))) {
+      out += esc(line.slice(last, m.index));
+      const t = m[0];
+      let cls = '';
+      if (m[1]) cls = 'cm';
+      else if (m[2]) cls = 's';
+      else if (m[3]) {
+        out += t.replace(/^(#\w+)(.*)$/, (_, a, b) => '<span class="hd">' + a + '</span>' + esc(b));
+        last = TOK.lastIndex; continue;
+      }
+      else if (m[4]) cls = 'n';
+      else if (lang === 'cpp') cls = CPP_K.has(t) ? 'k' : CPP_T.has(t) ? 'ty' : CPP_IO.has(t) ? 'lb' : '';
+      else cls = (ALG_K.has(t) && !hdr) ? 'k' : ALG_T.has(t) ? 'ty' : ALG_V.has(t) ? 'n' : '';
+      out += cls ? '<span class="' + cls + '">' + esc(t) + '</span>' : esc(t);
+      last = TOK.lastIndex;
+    }
+    out += esc(line.slice(last));
+    return out;
+  });
+}
+
+function renderLines(key) {
+  const lang = key.endsWith('.cpp') ? 'cpp' : 'algo';
+  return hl(CODE[key], lang).map((l, i) => '<div class="ln"><span class="no">' + (i + 1) + '</span><span>' + (l || ' ') + '</span></div>').join('');
+}
+
+/* <div data-cb="Algorithme=ex2.algo;C++=ex2.cpp"> */
+function buildCodeBox(el) {
+  const items = el.dataset.cb.split(';').map(s => s.split('='));
+  el.className = 'cb';
+  el.innerHTML = '<div class="cb-bar">' + items.map((it, i) => '<button class="lt' + (i ? '' : ' on') + '" data-i="' + i + '">' + esc(it[0]) + '</button>').join('') +
+    '<span class="file"></span><button class="cp" type="button">Copier</button></div><div class="lines"></div>';
+  const bar = $('.cb-bar', el), lines = $('.lines', el), file = $('.file', el);
+  let cur = 0;
+  const show = i => {
+    cur = i;
+    $$('.lt', bar).forEach((b, j) => b.classList.toggle('on', j === i));
+    lines.innerHTML = renderLines(items[i][1]);
+    file.textContent = items[i][1];
+  };
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('.lt');
+    if (b) show(+b.dataset.i);
+    const c = e.target.closest('.cp');
+    if (c) {
+      const txt = CODE[items[cur][1]];
+      const done = () => { c.textContent = 'Copié ✓'; setTimeout(() => { c.textContent = 'Copier'; }, 1400); };
+      try { navigator.clipboard.writeText(txt).then(done, done); } catch (err) { done(); }
+    }
+  });
+  show(0);
+}
+
+/* ------------------------------------------------------------ exercices 2 à 7 */
+const EX = [
+{ id: 'ex2', n: 2, title: 'Compter les nombres pairs',
+  enonce: 'Écrire un programme C++ qui lit <b>cinq nombres entiers</b> et compte combien d\'entre eux sont <b>pairs</b>.',
+  ets: [['nombre : Entier (lu 5 fois)'], ['pour i de 1 à 5 : tester nombre mod 2 = 0', 'compter les pairs'], ['nbPairs']],
+  code: 'Algorithme=ex2.algo;C++=ex2.cpp', file: 'ex2',
+  run: '<span class="dim">Entrez 5 nombres entiers : </span><span class="u">2 5 8 9 10</span>\n3 valeurs paires',
+  explain: ['Un nombre est pair quand le reste de sa division par 2 est nul : <code>nombre % 2 == 0</code>.', 'On connaît le nombre de tours (5) : la boucle <code>for</code> est la plus adaptée.', 'Le compteur <code>nbPairs</code> doit être initialisé à 0 <b>avant</b> la boucle.'],
+  tests: [['ok', '2 5 8 9 10', '3 valeurs paires'], ['lim', '1 3 5 7 9', '0 valeurs paires'], ['lim', '-4 0 6 -1 2', '4 valeurs paires (0 et les négatifs pairs comptent)']],
+  tip: 'Piège : écrire <code>nombre % 2 = 0</code> (un seul <code>=</code>) : c\'est une affectation, le compilateur refuse. Il faut <code>==</code>.' },
+{ id: 'ex3', n: 3, title: 'Tri de trois nombres',
+  enonce: 'Écrire un programme C++ qui lit <b>trois nombres entiers</b>, puis les affiche dans <b>l\'ordre croissant</b>. Le programme doit ensuite afficher les trois nombres dans leur <b>ordre initial</b>.',
+  ets: [['a, b, c : Entier'], ['copier dans x, y, z', '3 comparaisons + échanges'], ['x ≤ y ≤ z', 'puis a, b, c']],
+  code: 'Algorithme=ex3.algo;C++=ex3.cpp', file: 'ex3',
+  run: '<span class="dim">Entrez trois entiers : </span><span class="u">7 3 5</span>\n3\n5\n7\n\nOrdre initial :\n7\n3\n5',
+  explain: ['Pour garder l\'ordre initial, on ne touche pas à <code>a</code>, <code>b</code>, <code>c</code> : on trie des <b>copies</b> <code>x</code>, <code>y</code>, <code>z</code>.', 'Échanger deux variables demande une variable temporaire : <code>tmp = x; x = y; y = tmp;</code>', 'Trois comparaisons suffisent : après les deux premières, le plus grand est en <code>z</code> ; la troisième remet <code>x</code> et <code>y</code> dans l\'ordre.'],
+  tests: [['ok', '7 3 5', '3 5 7 puis 7 3 5'], ['lim', '9 8 7', '7 8 9 (trois échanges)'], ['lim', '4 4 1', '1 4 4 (valeurs égales)']],
+  tip: 'Piège : échanger avec <code>x = y; y = x;</code> sans <code>tmp</code> : les deux variables finissent avec la même valeur. (C++ propose aussi <code>swap(x, y);</code>.)' },
+{ id: 'ex4', n: 4, title: 'Planification d\'un voyage',
+  enonce: 'Une personne connaît la <b>distance</b> entre deux villes (km), la <b>consommation</b> de sa voiture (L/100 km), le <b>prix d\'un litre</b> et le <b>nombre de passagers</b>. Calculer la quantité de carburant nécessaire, le coût total et le coût par passager.<br><span class="muted">Carburant = Distance × Consommation / 100 · Coût total = Carburant × Prix · Coût par passager = Coût total / Passagers</span>',
+  ets: [['distance, consommation, prixLitre : Réel', 'passagers : Entier'], ['vérifier les valeurs > 0', 'appliquer les 3 formules'], ['carburant', 'coutTotal', 'coutParPassager']],
+  code: 'Algorithme=ex4.algo;C++=ex4.cpp', file: 'ex4',
+  run: '<span class="dim">Distance (km) : </span><span class="u">450</span>\n<span class="dim">Consommation (L/100 km) : </span><span class="u">6.5</span>\n<span class="dim">Prix du litre (MRU) : </span><span class="u">55</span>\n<span class="dim">Nombre de passagers : </span><span class="u">3</span>\nCarburant nécessaire : 29.25 litres\nCoût total : 1608.75 MRU\nCoût par passager : 536.25 MRU',
+  explain: ['Les montants ont des décimales : on utilise <code>double</code>. Le nombre de passagers reste un <code>int</code>.', 'Calcul à la main : 450 × 6.5 / 100 = <b>29.25</b> L ; 29.25 × 55 = <b>1608.75</b> MRU ; 1608.75 / 3 = <b>536.25</b> MRU.', 'Travail supplémentaire : un seul <code>if</code> avec des <code>||</code> refuse toute valeur ≤ 0 ; il évite aussi la division par zéro quand <code>passagers = 0</code>.'],
+  tests: [['ok', '450 · 6.5 · 55 · 3', '29.25 L · 1608.75 · 536.25 MRU'], ['ko', 'passagers = 0', 'message d\'erreur (pas de division par 0)'], ['ko', 'distance = -100', 'message d\'erreur']],
+  tip: 'Piège : écrire <code>distance * (consommation / 100)</code> avec des <code>int</code> : <code>6 / 100</code> donnerait 0. Avec des <code>double</code>, pas de problème.' },
+{ id: 'ex5', n: 5, title: 'Calcul des factorielles',
+  enonce: '<b>Question 1.</b> Lire un entier naturel <b>N</b>, calculer <b>N!</b> = 1 × 2 × … × N (avec 0! = 1) et l\'afficher.<br><b>Question 2.</b> Lire deux entiers naturels <b>M</b> et <b>N</b>, calculer leurs factorielles puis afficher <b>S = M! + N!</b>.',
+  ets: [['n (ou m et n) : Entier'], ['fact ← 1', 'pour i de 2 à n : fact ← fact × i'], ['N!', 'M! + N!']],
+  code: 'Q1 · Algorithme=ex5a.algo;Q1 · C++=ex5a.cpp;Q2 · Algorithme=ex5b.algo;Q2 · C++=ex5b.cpp', file: 'ex5',
+  run: '<span class="dim">M = </span><span class="u">3</span>\n<span class="dim">N = </span><span class="u">4</span>\n3! = 6\n4! = 24\nSomme = 30',
+  explain: ['Un <b>produit</b> s\'initialise à <b>1</b> (une somme à 0). Si on part de 0, le résultat vaut toujours 0.', 'Pour <code>n = 0</code> ou <code>n = 1</code>, la boucle <code>for (i = 2; i &lt;= n; …)</code> ne tourne pas : <code>fact</code> reste à 1, ce qui respecte 0! = 1.', 'Les factorielles grandissent très vite : 13! dépasse la capacité d\'un <code>int</code>. <code>long long</code> tient jusqu\'à 20!.'],
+  tests: [['ok', 'N = 5', '5! = 120'], ['lim', 'N = 0', '0! = 1'], ['ok', 'M = 3, N = 4', '6 + 24 = Somme = 30'], ['ko', 'N = -2', 'message d\'erreur']],
+  tip: 'Pour aller plus loin : la Q2 répète deux fois la même boucle. Une <b>fonction</b> <code>long long factorielle(int n)</code> éviterait ce copier-coller (prochain TP).' },
+{ id: 'ex6', n: 6, title: 'Décomposition d\'un montant en billets et pièces',
+  enonce: 'Lire un <b>montant entier</b> et déterminer le <b>nombre minimal</b> de billets et de pièces pour le représenter parmi : <b>100, 50, 20, 10, 5, 2 et 1</b>.',
+  ets: [['montant : Entier'], ['pour chaque valeur, de la plus grande à la plus petite :', 'nb ← reste div valeur', 'reste ← reste mod valeur'], ['nombre de billets / pièces de chaque valeur']],
+  code: 'Algorithme=ex6.algo;C++=ex6.cpp;C++ (avec tableau)=ex6b.cpp', file: 'ex6b',
+  run: '<span class="dim">Montant : </span><span class="u">576</span>\n5 billets de 100\n1 billet de 50\n1 billet de 20\n0 billet de 10\n1 billet de 5\n0 pièce de 2\n1 pièce de 1',
+  explain: ['<code>/</code> entre entiers donne le <b>quotient</b> (combien de billets) et <code>%</code> le <b>reste</b> (ce qu\'il reste à payer).', 'On commence par la plus grande valeur : c\'est ce qui donne le nombre <b>minimal</b> de billets et pièces.', 'La version <b>avec tableau</b> range les valeurs dans <code>valeurs[7]</code> et fait la même chose dans une boucle ; elle gère aussi le pluriel pour obtenir exactement la sortie de l\'énoncé.'],
+  tests: [['ok', '576', '5×100 + 50 + 20 + 5 + 1'], ['lim', '0', 'toutes les quantités valent 0'], ['ok', '188', '1×100, 1×50, 1×20, 1×10, 1×5, 1×2, 1×1']],
+  tip: 'Vérification : 5×100 + 1×50 + 1×20 + 0×10 + 1×5 + 0×2 + 1×1 = 576 ✓' },
+{ id: 'ex7', n: 7, title: 'Surveillance d\'une température',
+  enonce: 'La machine fonctionne normalement si sa température est comprise <b>entre 20 °C et 80 °C</b>. <b>Tant que</b> la température saisie est inférieure à 20 °C ou supérieure à 80 °C, le programme affiche un avertissement et demande une nouvelle mesure. Ensuite il affiche : « Température normale. La machine peut fonctionner. »',
+  ets: [['temperature : Réel (redemandée)'], ['tant que temperature &lt; 20 ou &gt; 80', 'distinguer trop basse / trop élevée'], ['avertissement', 'puis « Température normale »']],
+  code: 'Algorithme=ex7.algo;C++=ex7.cpp', file: 'ex7',
+  run: '<span class="dim">Température mesurée : </span><span class="u">95</span>\n<span class="e">Attention ! Température trop élevée.</span>\n\n<span class="dim">Nouvelle mesure : </span><span class="u">10</span>\n<span class="e">Attention ! Température trop basse.</span>\n\n<span class="dim">Nouvelle mesure : </span><span class="u">65</span>\n\nTempérature normale.\nLa machine peut fonctionner.',
+  explain: ['On lit une première fois <b>avant</b> la boucle, puis on relit à la <b>fin</b> de chaque tour : sinon la boucle ne s\'arrêterait jamais.', 'La condition pour <b>continuer</b> est « invalide » : <code>temperature &lt; 20 || temperature &gt; 80</code> (avec <b>ou</b>, car une température ne peut pas être les deux à la fois).', 'Travail supplémentaire : un <code>if … else</code> dans la boucle distingue « trop basse » et « trop élevée ».'],
+  tests: [['ok', '65', 'directement « Température normale »'], ['ko', '95 puis 65', 'trop élevée, puis normale'], ['ko', '10 puis 50', 'trop basse, puis normale'], ['lim', '20 et 80', 'acceptés (bornes comprises)']],
+  tip: 'Piège : écrire <code>temperature &lt; 20 &amp;&amp; temperature &gt; 80</code> : c\'est toujours faux, la machine accepterait n\'importe quelle valeur. Variante : <code>do { … } while (…)</code> avec une seule lecture.' }
+];
+
+/* Exercices pas encore faits : grisés, impossible de voir la correction.
+   Pour en ouvrir un, retirer son id de cette liste. */
+const LOCKED = ['ex3', 'ex4', 'ex5', 'ex6', 'ex7'];
+const host = $('#v-corrections');
+EX.forEach(ex => {
+  const d = document.createElement('div');
+  d.className = 'pane';
+  d.dataset.pane = ex.id;
+  d.innerHTML =
+    '<div class="card"><div class="ex-head"><p class="ex-num">Exercice ' + ex.n + '</p><h2>' + ex.title + '</h2></div>' +
+    '<p class="enonce">' + ex.enonce + '</p>' +
+    '<div class="ets3"><div class="z-in"><b>Entrées</b>' + ex.ets[0].join('<br>') + '</div><div class="ar">→</div><div class="z-tr"><b>Traitement</b>' + ex.ets[1].join('<br>') + '</div><div class="ar">→</div><div class="z-out"><b>Sorties</b>' + ex.ets[2].join('<br>') + '</div></div></div>' +
+    '<div class="grid2" style="margin-top:16px">' +
+      '<div class="card"><h3>Correction : algorithme, puis C++</h3><div data-cb="' + ex.code + '"></div></div>' +
+      '<div class="stack">' +
+        '<div class="screen"><div class="mlabel"><span class="dots"><b></b><b></b><b></b></span>Compiler et exécuter</div><pre class="scr"><span class="pr">$</span> <span class="w">g++ ' + ex.file + '.cpp -o ' + ex.file + '.exe</span>\n<span class="pr">$</span> <span class="w">./' + ex.file + '.exe</span>\n' + ex.run + '</pre></div>' +
+        '<div class="card"><h3>À comprendre</h3><ul>' + ex.explain.map(x => '<li>' + x + '</li>').join('') + '</ul>' +
+          '<div class="sec-title">Jeux de tests</div><div class="tests">' + ex.tests.map(t => '<div class="' + t[0] + '"><code>' + t[1] + '</code><span>' + t[2] + '</span></div>').join('') + '</div>' +
+          '<div class="warn">' + ex.tip + '</div></div>' +
+      '</div>' +
+    '</div>';
+  if (!LOCKED.includes(ex.id)) host.appendChild(d);
+});
+$$('[data-rail="corrections"] button').forEach(b => {
+  if (LOCKED.includes(b.dataset.p)) { b.classList.add('locked'); b.disabled = true; b.title = 'Pas encore disponible'; }
+});
+/* pagination précédent / suivant */
+$$('[data-pane^="ex"]', host).forEach((p, i, all) => {
+  const prev = all[i - 1], next = all[i + 1];
+  const names = $$('[data-rail="corrections"] button').map(b => b.textContent.replace(/^\d/, ''));
+  const pg = document.createElement('div');
+  pg.className = 'pager';
+  pg.innerHTML = (prev ? '<button class="btn ghost small" data-jump="' + prev.dataset.pane + '">← Exercice ' + i + ' · ' + names[i - 1] + '</button>' : '<span></span>') +
+                 (next ? '<button class="btn small" data-jump="' + next.dataset.pane + '">Exercice ' + (i + 2) + ' · ' + names[i + 1] + ' →</button>'
+                  : (names[i + 1] ? '<button class="btn small locked" disabled title="Pas encore disponible">🔒 Exercice ' + (i + 2) + ' · ' + names[i + 1] + '</button>' : ''));
+  p.appendChild(pg);
+});
+
+$('#n5code').innerHTML = '<div data-cb="Algorithme=age.algo"></div><div data-cb="C++=age.cpp"></div>';
+$$('[data-cb]').forEach(buildCodeBox);
+
+/* ------------------------------------------------------------ navigation */
+const VIEWS = ['notions', 'premier', 'corrections'];
+function showPane(rail, id) {
+  const r = $('[data-rail="' + rail + '"]');
+  if (!r || !$('[data-pane="' + id + '"]', r.parentNode)) return;
+  $$('button', r).forEach(b => b.classList.toggle('on', b.dataset.p === id));
+  $$('[data-pane]', r.parentNode).forEach(p => p.classList.toggle('on', p.dataset.pane === id));
+}
+function route(h) {
+  const parts = (typeof h === 'string' ? h : location.hash.slice(1)).split('/');
+  const v = VIEWS.includes(parts[0]) ? parts[0] : 'notions';
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  $$('.tabs a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (parts[1]) showPane(v, parts[1]);
+}
+window.addEventListener('hashchange', route);
+function go(hash) {
+  try { history.pushState(null, '', '#' + hash); } catch (err) { /* aperçu sans historique */ }
+  route(hash);
+}
+$$('.tabs a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.v); }));
+$$('[data-rail]').forEach(r => r.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  try { history.replaceState(null, '', '#' + r.dataset.rail + '/' + b.dataset.p); } catch (err) { /* aperçu */ }
+  showPane(r.dataset.rail, b.dataset.p);
+}));
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-goto]');
+  if (g) {
+    e.preventDefault();
+    go(g.getAttribute('href').slice(1) + '/' + g.dataset.goto);
+    window.scrollTo({ top: 0 });
+  }
+  const j = e.target.closest('[data-jump]');
+  if (j) {
+    try { history.replaceState(null, '', '#corrections/' + j.dataset.jump); } catch (err) { /* aperçu */ }
+    showPane('corrections', j.dataset.jump);
+    $('.tabs').scrollIntoView({ block: 'start' });
+  }
+});
+route();
+
+/* système Windows / Linux */
+$$('[data-os]').forEach(t => t.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  $$('button', t).forEach(x => x.classList.toggle('on', x === b));
+  $$('[data-osp]', t.parentNode).forEach(p => { p.hidden = p.dataset.osp !== b.dataset.o; });
+}));
+
+/* ------------------------------------------------------------ chaîne de compilation */
+const PIPE = [
+  ['Code source', 'main.cpp', 'Le fichier texte que <b>vous</b> écrivez. Le processeur ne sait pas le lire.', '#include <iostream>\nint main() { cout << "Hello"; }'],
+  ['Prétraitement', 'main.ii', 'Les lignes qui commencent par <code>#</code> sont traitées : <code>#include &lt;iostream&gt;</code> est <b>remplacé</b> par le contenu de ce fichier (des milliers de lignes). Les commentaires disparaissent.', '... (contenu de iostream) ...\nint main() { cout << "Hello"; }'],
+  ['Compilation', 'main.s', 'Le code C++ est <b>vérifié</b> (syntaxe, types) puis traduit en <b>assembleur</b>, un langage proche du processeur. C\'est ici que les erreurs comme un <code>;</code> manquant sont détectées.', 'main:\n    push  rbp\n    lea   rdx, .LC0\n    call  _ZStlsISt11char_traitsIcEE...'],
+  ['Assemblage', 'main.o', 'L\'assembleur est transformé en <b>code machine</b> (binaire) : un fichier objet. Il n\'est pas encore exécutable : il manque le code de <code>cout</code>.', '01010101 01001000 10001001 11100101 ...'],
+  ['Édition de liens', 'linker', 'Le fichier objet est <b>relié</b> aux bibliothèques utilisées (le code réel de <code>cout</code>, du démarrage du programme…).', 'main.o + bibliothèque standard C++ → main.exe'],
+  ['Exécutable', 'main.exe', 'Le <b>programme final</b>. On le lance avec <code>./main.exe</code>. Il fonctionne sans le fichier <code>.cpp</code>, mais ne change pas si on modifie le <code>.cpp</code>.', '$ ./main.exe\nHello']
+];
+let pIdx = 0;
+const pipe = $('#pipe');
+pipe.innerHTML = PIPE.map((p, i) => '<button data-i="' + i + '">' + p[0] + '<small>' + p[1] + '</small></button>').join('');
+function drawPipe() {
+  $$('button', pipe).forEach((b, i) => { b.classList.toggle('on', i === pIdx); b.classList.toggle('past', i < pIdx); });
+  const p = PIPE[pIdx];
+  $('#pipeinfo').innerHTML = '<b>' + (pIdx + 1) + '. ' + p[0] + '</b> — ' + p[2] + '<pre>' + esc(p[3]) + '</pre>';
+  $('#pipePrev').disabled = pIdx === 0;
+  $('#pipeNext').disabled = pIdx === PIPE.length - 1;
+}
+pipe.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pIdx = +b.dataset.i; drawPipe(); } });
+$('#pipePrev').onclick = () => { if (pIdx > 0) { pIdx--; drawPipe(); } };
+$('#pipeNext').onclick = () => { if (pIdx < PIPE.length - 1) { pIdx++; drawPipe(); } };
+drawPipe();
+
+/* ------------------------------------------------------------ démo terminal */
+const PS = '<span class="pr">$</span> ';
+const DEMO = [
+  { cmd: 'ls', out: 'main.cpp', note: 'seul le fichier source existe' },
+  { cmd: 'g++ main.cpp -o main.exe', out: '', note: 'aucun message = aucune erreur' },
+  { cmd: 'ls', out: 'main.cpp  main.exe', note: 'l\'exécutable a été créé' },
+  { cmd: './main.exe', out: 'Hello, C++!', note: 'le programme s\'exécute' }
+];
+let dIdx = 0;
+const dScr = $('#demoScr');
+function demoReset() { dIdx = 0; dScr.innerHTML = PS + '<span class="dim">cliquez sur « Commande suivante »</span>'; $('#demoNext').disabled = false; }
+$('#demoNext').onclick = () => {
+  if (dIdx === 0) dScr.innerHTML = '';
+  const d = DEMO[dIdx];
+  dScr.innerHTML += '<span class="new">' + PS + '<span class="w">' + esc(d.cmd) + '</span>\n' + (d.out ? esc(d.out) + '\n' : '') + '<span class="dim"># ' + esc(d.note) + '</span>\n</span>';
+  dIdx++;
+  if (dIdx >= DEMO.length) $('#demoNext').disabled = true;
+};
+$('#demoReset').onclick = demoReset;
+demoReset();
+
+/* ------------------------------------------------------------ jeu de devinette */
+const SECRET = 42, MAX = 3;
+let essais = 0, trouve = false, fini = false;
+const gScr = $('#gScr'), gIn = $('#gIn');
+function vars(chg) {
+  const v = [['SECRET', SECRET], ['MAX_ESSAIS', MAX], ['essais', essais], ['trouve', trouve ? 'true' : 'false']];
+  $('#gVars').innerHTML = v.map(x => '<span class="' + (chg && chg.includes(x[0]) ? 'chg' : '') + '">' + x[0] + ' = <b>' + x[1] + '</b></span>').join('');
+}
+function gauge() {
+  $$('#gGauge span').forEach((s, i) => {
+    s.className = i < essais ? (trouve && i === essais - 1 ? 'win' : (fini && !trouve ? 'lose' : 'used')) : '';
+  });
+}
+function prompt() { gScr.innerHTML += '<span class="new"><span class="dim">Essai ' + (essais + 1) + '/' + MAX + ' - votre nombre : </span></span>'; }
+function gReset() {
+  essais = 0; trouve = false; fini = false;
+  gScr.innerHTML = PS + '<span class="w">./devinette.exe</span>\n';
+  prompt(); vars(); gauge();
+  gIn.disabled = false; gIn.value = '';
+}
+$('#gForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (fini) return;
+  const v = parseInt(gIn.value, 10);
+  if (isNaN(v)) { gIn.focus(); return; }
+  gIn.value = '';
+  essais++;
+  let line = '<span class="u">' + v + '</span>\n';
+  const chg = ['essais'];
+  if (v === SECRET) { trouve = true; chg.push('trouve'); }
+  else if (v < SECRET) line += 'Le nombre secret est plus grand.\n';
+  else line += 'Le nombre secret est plus petit.\n';
+  gScr.innerHTML += '<span class="new">' + line + '</span>';
+  if (trouve || essais >= MAX) {
+    fini = true;
+    gScr.innerHTML += '<span class="new">' + (trouve
+      ? '<span class="pr">Bravo ! Trouvé en ' + essais + ' essai(s).</span>\n'
+      : '<span class="e">Perdu ! Le nombre secret était ' + SECRET + '.</span>\n') +
+      '<span class="dim"># essais &lt; MAX_ESSAIS &amp;&amp; !trouve → ' + essais + ' &lt; ' + MAX + ' &amp;&amp; ' + (!trouve) + ' = false : fin de la boucle</span>\n' + PS + '</span>';
+    gIn.disabled = true;
+  } else prompt();
+  vars(chg); gauge();
+  gScr.scrollTop = gScr.scrollHeight;
+});
+$('#gReset').onclick = () => { gReset(); gIn.focus(); };
+gReset();
+
+})();
+</script>
+</body>
+</html>
